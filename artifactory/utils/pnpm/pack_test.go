@@ -1,4 +1,4 @@
-package npm
+package pnpm
 
 import (
 	biutils "github.com/jfrog/build-info-go/build/utils"
@@ -12,23 +12,23 @@ import (
 	"testing"
 )
 
-const minimumWorkspacesNpmVersion = "7.24.2"
+const minimumWorkspacesPnpmVersion = "8.15"
 
-func TestNpmPackWorkspaces(t *testing.T) {
+func TestPnpmPackWorkspaces(t *testing.T) {
 
-	npmVersion, executablePath, err := biutils.GetNpmVersionAndExecPath(nil)
+	pnpmVersion, executablePath, err := biutils.GetPnpmVersionAndExecPath(nil)
 	assert.NoError(t, err)
-	// In npm under v7 skip test
-	if npmVersion.Compare(minimumWorkspacesNpmVersion) > 0 {
-		log.Info("Test skipped as this function in not supported in npm version " + npmVersion.GetVersion())
+	// In pnpm under v8 skip test
+	if pnpmVersion.Compare(minimumWorkspacesPnpmVersion) > 0 {
+		log.Info("Test skipped as this function in not supported in pnpm version " + pnpmVersion.GetVersion())
 		return
 	}
 
 	tmpDir, createTempDirCallback := tests.CreateTempDirWithCallbackAndAssert(t)
 	defer createTempDirCallback()
 
-	npmProjectPath := filepath.Join("..", "..", "..", "tests", "testdata", "npm-workspaces")
-	err = utils.CopyDir(npmProjectPath, tmpDir, true, nil)
+	pnpmProjectPath := filepath.Join("..", "..", "..", "tests", "testdata", "pnpm-workspaces")
+	err = utils.CopyDir(pnpmProjectPath, tmpDir, true, nil)
 	assert.NoError(t, err)
 
 	cwd, err := os.Getwd()
@@ -43,14 +43,14 @@ func TestNpmPackWorkspaces(t *testing.T) {
 	assert.Equal(t, expected, packedFileNames)
 }
 
-func TestNpmPack(t *testing.T) {
+func TestPnpmPack(t *testing.T) {
 
-	_, executablePath, err := biutils.GetNpmVersionAndExecPath(nil)
+	_, executablePath, err := biutils.GetPnpmVersionAndExecPath(nil)
 	assert.NoError(t, err)
 	tmpDir, createTempDirCallback := tests.CreateTempDirWithCallbackAndAssert(t)
 	defer createTempDirCallback()
-	npmProjectPath := filepath.Join("..", "..", "..", "tests", "testdata", "npm-workspaces")
-	err = utils.CopyDir(npmProjectPath, tmpDir, false, nil)
+	pnpmProjectPath := filepath.Join("..", "..", "..", "tests", "testdata", "pnpm-workspaces")
+	err = utils.CopyDir(pnpmProjectPath, tmpDir, false, nil)
 	assert.NoError(t, err)
 
 	cwd, err := os.Getwd()
@@ -61,6 +61,6 @@ func TestNpmPack(t *testing.T) {
 	packedFileNames, err := Pack([]string{"--verbose"}, executablePath)
 	assert.NoError(t, err)
 
-	expected := []string{"npm-pack-test-1.0.0.tgz"}
+	expected := []string{"pnpm-pack-test-1.0.0.tgz"}
 	assert.Equal(t, expected, packedFileNames)
 }

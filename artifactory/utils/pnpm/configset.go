@@ -1,11 +1,11 @@
-package npm
+package pnpm
 
 import (
 	gofrogcmd "github.com/jfrog/gofrog/io"
 	"github.com/jfrog/jfrog-client-go/utils/errorutils"
 )
 
-// This method runs "npm config set" command and sets the npm configuration.
+// This method runs "pnpm config set" command and sets the pnpm configuration.
 func ConfigSet(key, value, executablePath string) error {
 	configGetCmdConfig := createConfigSetCmdConfig(executablePath, key, value)
 	_, err := gofrogcmd.RunCmdOutput(configGetCmdConfig)
@@ -15,9 +15,9 @@ func ConfigSet(key, value, executablePath string) error {
 	return nil
 }
 
-func createConfigSetCmdConfig(executablePath, key, value string) *NpmConfig {
-	return &NpmConfig{
-		Npm:       executablePath,
+func createConfigSetCmdConfig(executablePath, key, value string) *PnpmConfig {
+	return &PnpmConfig{
+		Pnpm:      executablePath,
 		Command:   []string{"config", "set", key, value},
 		StrWriter: nil,
 		ErrWriter: nil,

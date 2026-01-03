@@ -1,4 +1,4 @@
-package npm
+package pnpm
 
 import (
 	"errors"
@@ -7,35 +7,35 @@ import (
 	"io"
 )
 
-// This method runs "npm c ls" command and returns the current npm configuration (calculated by all flags and .npmrc files).
-// For more info see https://docs.npmjs.com/cli/config
-func GetConfigList(npmFlags []string, executablePath string) (data []byte, err error) {
+// This method runs "pnpm config list" command and returns the current pnpm configuration (calculated by all flags and .npmrc files).
+// For more info see https://pnpm.io/package_json
+func GetConfigList(pnpmFlags []string, executablePath string) (data []byte, err error) {
 	pipeReader, pipeWriter := io.Pipe()
 	defer func(pipeReader *io.PipeReader) {
 		err = errors.Join(err, pipeReader.Close())
 	}(pipeReader)
 
-	npmFlags = append(npmFlags, "--json=false")
-	configListCmdConfig := createConfigListCmdConfig(executablePath, npmFlags, pipeWriter)
-	npmErrorChan := make(chan error, 1)
+	pnpmFlags = append(pnpmFlags, "--json")
+	configListCmdConfig := createConfigListCmdConfig(executablePath, pnpmFlags, pipeWriter)
+	pnpmErrorChan := make(chan error, 1)
 	go func() {
-		npmErrorChan <- gofrogcmd.RunCmd(configListCmdConfig)
+		pnpmErrorChan <- gofrogcmd.RunCmd(configListCmdConfig)
 	}()
 
 	data, err = io.ReadAll(pipeReader)
 	if err != nil {
 		return nil, errorutils.CheckError(err)
 	}
-	npmError := <-npmErrorChan
-	if npmError != nil {
-		return nil, errorutils.CheckError(npmError)
+	pnpmError := <-pnpmErrorChan
+	if pnpmError != nil {
+		return nil, errorutils.CheckError(pnpmError)
 	}
 	return data, nil
 }
 
-func createConfigListCmdConfig(executablePath string, splitFlags []string, pipeWriter *io.PipeWriter) *NpmConfig {
-	return &NpmConfig{
-		Npm:          executablePath,
+func createConfigListCmdConfig(executablePath string, splitFlags []string, pipeWriter *io.PipeWriter) *PnpmConfig {
+	return &PnpmConfig{
+		Pnpm:         executablePath,
 		Command:      []string{"c", "ls"},
 		CommandFlags: splitFlags,
 		StrWriter:    pipeWriter,

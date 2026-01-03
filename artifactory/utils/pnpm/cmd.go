@@ -1,32 +1,32 @@
-package npm
+package pnpm
 
 import (
 	"io"
 	"os/exec"
 )
 
-func (config *NpmConfig) GetCmd() *exec.Cmd {
+func (config *PnpmConfig) GetCmd() *exec.Cmd {
 	var cmd []string
-	cmd = append(cmd, config.Npm)
+	cmd = append(cmd, config.Pnpm)
 	cmd = append(cmd, config.Command...)
 	cmd = append(cmd, config.CommandFlags...)
 	return exec.Command(cmd[0], cmd[1:]...)
 }
 
-func (config *NpmConfig) GetEnv() map[string]string {
+func (config *PnpmConfig) GetEnv() map[string]string {
 	return map[string]string{}
 }
 
-func (config *NpmConfig) GetStdWriter() io.WriteCloser {
+func (config *PnpmConfig) GetStdWriter() io.WriteCloser {
 	return config.StrWriter
 }
 
-func (config *NpmConfig) GetErrWriter() io.WriteCloser {
+func (config *PnpmConfig) GetErrWriter() io.WriteCloser {
 	return config.ErrWriter
 }
 
-type NpmConfig struct {
-	Npm          string
+type PnpmConfig struct {
+	Pnpm         string
 	Command      []string
 	CommandFlags []string
 	StrWriter    io.WriteCloser
