@@ -9,6 +9,5 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
-  "workspaces": ["module1","module2"]
+  "license": "ISC"
 }
