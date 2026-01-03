@@ -12,7 +12,7 @@ import (
 	"testing"
 )
 
-const minimumWorkspacesPnpmVersion = "8.15"
+const minimumWorkspacesPnpmVersion = "10.11.0"
 
 func TestPnpmPackWorkspaces(t *testing.T) {
 
@@ -36,7 +36,7 @@ func TestPnpmPackWorkspaces(t *testing.T) {
 	chdirCallback := testsUtils.ChangeDirWithCallback(t, cwd, tmpDir)
 	defer chdirCallback()
 
-	packedFileNames, err := Pack([]string{"--workspaces", "--verbose"}, executablePath)
+	packedFileNames, err := Pack([]string{"--depth", "-1"}, executablePath)
 	assert.NoError(t, err)
 
 	expected := []string{"module1-1.0.0.tgz", "module2-1.0.0.tgz"}

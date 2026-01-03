@@ -2,8 +2,9 @@ package pnpm
 
 import (
 	"fmt"
-	"github.com/jfrog/jfrog-client-go/utils/io/fileutils"
 	"strings"
+
+	"github.com/jfrog/jfrog-client-go/utils/io/fileutils"
 
 	gofrogcmd "github.com/jfrog/gofrog/io"
 	"github.com/jfrog/jfrog-client-go/utils/errorutils"
@@ -15,6 +16,7 @@ const (
 
 func Pack(pnpmFlags []string, executablePath string) ([]string, error) {
 	configListCmdConfig := createPackCmdConfig(executablePath, pnpmFlags)
+	
 	output, err := gofrogcmd.RunCmdOutput(configListCmdConfig)
 	if err != nil {
 		return []string{}, errorutils.CheckError(err)
@@ -26,7 +28,7 @@ func createPackCmdConfig(executablePath string, splitFlags []string) *PnpmConfig
 	return &PnpmConfig{
 		Pnpm:         executablePath,
 		Command:      []string{"pack"},
-		CommandFlags: append(splitFlags, "--json=false"),
+		CommandFlags: splitFlags,
 		StrWriter:    nil,
 		ErrWriter:    nil,
 	}
